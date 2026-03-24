@@ -1,4 +1,5 @@
 import { DUMMY_NEWS } from "@/lib/dummy-news";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 interface Props {
@@ -16,7 +17,9 @@ export default async function NewsDetailPage({ params }: Props) {
   return (
     <article className="news-article">
       <header>
-        <img src={`/images/news/${newsItem.image}`} alt={newsItem.title} />
+        <Link href={`/news/${newsItem.slug}/image`}>
+          <img src={`/images/news/${newsItem.image}`} alt={newsItem.title} />
+        </Link>
         <h1>{newsItem.title}</h1>
         <time>{newsItem.date}</time>
       </header>
