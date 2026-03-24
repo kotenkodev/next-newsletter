@@ -1,12 +1,11 @@
+"use client";
 import { DUMMY_NEWS } from "@/lib/dummy-news";
-import { notFound } from "next/navigation";
+import { notFound, useParams, useRouter } from "next/navigation";
 
-interface Props {
-  params: Promise<{ slug: string }>;
-}
+export default function InterceptedImagePage() {
+  const router = useRouter();
 
-export default async function InterceptedImagePage({ params }: Props) {
-  const { slug } = await params;
+  const { slug } = useParams();
   const newsItem = DUMMY_NEWS.find((news) => news.slug === slug);
 
   if (!newsItem) {
@@ -15,7 +14,7 @@ export default async function InterceptedImagePage({ params }: Props) {
 
   return (
     <>
-      <div className="modal-backdrop" />
+      <div className="modal-backdrop" onClick={router.back} />
       <dialog className="modal" open>
         <div className="fullscreen-image">
           <img src={`/images/news/${newsItem.image}`} alt={newsItem.title} />
