@@ -1,4 +1,5 @@
 import { DUMMY_NEWS } from "@/lib/dummy-news";
+import { notFound } from "next/navigation";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -9,7 +10,7 @@ export default async function NewsDetailPage({ params }: Props) {
   const newsItem = DUMMY_NEWS.find((news) => news.slug === slug);
 
   if (!newsItem) {
-    return <div>News not found</div>;
+    notFound();
   }
 
   return (
