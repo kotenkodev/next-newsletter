@@ -30,6 +30,20 @@ export default async function FilteredNewsPage({ params }: Props) {
     links = [];
   }
 
+  let newsContent = <p>No news found for the selected period.</p>;
+
+  if (
+    (selectedYear && !getAvailableNewsYears().includes(+selectedYear)) ||
+    (selectedMonth &&
+      !getAvailableNewsMonths(selectedYear).includes(+selectedMonth))
+  ) {
+    throw new Error("Invalid filter.");
+  }
+
+  if (news.length > 0) {
+    newsContent = <NewsList news={news} />;
+  }
+
   return (
     <>
       <header id="archive-header">
@@ -49,11 +63,7 @@ export default async function FilteredNewsPage({ params }: Props) {
           </ul>
         </nav>
       </header>
-      {news?.length > 0 ? (
-        <NewsList news={news} />
-      ) : (
-        <p>No news found for the selected period.</p>
-      )}
+      {newsContent}
     </>
   );
 }
