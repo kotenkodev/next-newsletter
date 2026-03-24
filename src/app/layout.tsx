@@ -1,4 +1,3 @@
-import MainHeader from "@/components/Header";
 import "./globals.css";
 
 export const metadata = {
@@ -11,12 +10,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>
-        <div id="page">
-          <MainHeader />
-          {children}
-        </div>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
