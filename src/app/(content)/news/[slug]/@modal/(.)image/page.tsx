@@ -1,12 +1,12 @@
 "use client";
-import { DUMMY_NEWS } from "@/lib/dummy-news";
+import { getAllNews } from "@/lib/news";
 import { notFound, useParams, useRouter } from "next/navigation";
 
 export default function InterceptedImagePage() {
   const router = useRouter();
 
   const { slug } = useParams();
-  const newsItem = DUMMY_NEWS.find((news) => news.slug === slug);
+  const newsItem = getAllNews().find((news) => news.slug === slug);
 
   if (!newsItem) {
     notFound();

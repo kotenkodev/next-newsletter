@@ -1,4 +1,4 @@
-import { DUMMY_NEWS } from "@/lib/dummy-news";
+import { getAllNews } from "@/lib/news";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -8,7 +8,7 @@ interface Props {
 
 export default async function NewsDetailPage({ params }: Props) {
   const { slug } = await params;
-  const newsItem = DUMMY_NEWS.find((news) => news.slug === slug);
+  const newsItem = getAllNews().find((news) => news.slug === slug);
 
   if (!newsItem) {
     notFound();
@@ -21,7 +21,7 @@ export default async function NewsDetailPage({ params }: Props) {
           <img src={`/images/news/${newsItem.image}`} alt={newsItem.title} />
         </Link>
         <h1>{newsItem.title}</h1>
-        <time>{newsItem.date}</time>
+        <time dateTime={newsItem.date}>{newsItem.date}</time>
       </header>
       <p>{newsItem.content}</p>
     </article>
