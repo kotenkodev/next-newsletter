@@ -1,4 +1,5 @@
 import { getNewsItem } from "@/lib/news";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -18,7 +19,11 @@ export default async function NewsDetailPage({ params }: Props) {
     <article className="news-article">
       <header>
         <Link href={`/news/${newsItem.slug}/image`}>
-          <img src={`/images/news/${newsItem.image}`} alt={newsItem.title} />
+          <Image
+            fill
+            src={`/images/news/${newsItem.image}`}
+            alt={newsItem.title}
+          />
         </Link>
         <h1>{newsItem.title}</h1>
         <time dateTime={newsItem.date}>{newsItem.date}</time>

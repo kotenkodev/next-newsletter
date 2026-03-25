@@ -1,4 +1,5 @@
 import { getNewsItem } from "@/lib/news";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 
 interface Props {
@@ -15,7 +16,7 @@ export default async function ImagePage({ params }: Props) {
 
   return (
     <div className="full-screen-image">
-      <img src={`/images/news/${newsItem.image}`} alt={newsItem.title} />
+      <Image fill src={`/images/news/${newsItem.image}`} alt={newsItem.title} />
     </div>
   );
 }
