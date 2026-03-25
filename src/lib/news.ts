@@ -7,6 +7,14 @@ export function getAllNews(): News[] {
   return db.prepare("SELECT * FROM news").all() as News[];
 }
 
+export function getNewsItem(slug: string): News {
+  const newsItem = db
+    .prepare("SELECT * FROM news WHERE slug = ?")
+    .get(slug) as News;
+
+  return newsItem;
+}
+
 export function getLatestNews(): News[] {
   return db
     .prepare("SELECT * FROM news ORDER BY date DESC LIMIT 3")

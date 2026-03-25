@@ -1,8 +1,9 @@
 import NewsList from "@/components/NewsList";
 import { getAllNews } from "@/lib/news";
 
-export default function NewsPage() {
+export default async function NewsPage() {
   const news = getAllNews();
+
   return (
     <div>
       <h1>News Page</h1>

@@ -1,12 +1,14 @@
-"use client";
-import { getAllNews } from "@/lib/news";
-import { notFound, useParams, useRouter } from "next/navigation";
+import ModalBackdrop from "@/components/ModalBackdrop";
+import { getNewsItem } from "@/lib/news";
+import { notFound } from "next/navigation";
 
-export default function InterceptedImagePage() {
-  const router = useRouter();
+interface Props {
+  params: Promise<{ slug: string }>;
+}
 
-  const { slug } = useParams();
-  const newsItem = getAllNews().find((news) => news.slug === slug);
+export default async function InterceptedImagePage({ params }: Props) {
+  const { slug } = await params;
+  const newsItem = typeof slug === "string" ? getNewsItem(slug) : null;
 
   if (!newsItem) {
     notFound();
@@ -14,7 +16,7 @@ export default function InterceptedImagePage() {
 
   return (
     <>
-      <div className="modal-backdrop" onClick={router.back} />
+      <ModalBackdrop />
       <dialog className="modal" open>
         <div className="fullscreen-image">
           <img src={`/images/news/${newsItem.image}`} alt={newsItem.title} />

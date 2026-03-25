@@ -1,4 +1,4 @@
-import { getAllNews } from "@/lib/news";
+import { getNewsItem } from "@/lib/news";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -8,7 +8,7 @@ interface Props {
 
 export default async function NewsDetailPage({ params }: Props) {
   const { slug } = await params;
-  const newsItem = getAllNews().find((news) => news.slug === slug);
+  const newsItem = getNewsItem(slug);
 
   if (!newsItem) {
     notFound();
