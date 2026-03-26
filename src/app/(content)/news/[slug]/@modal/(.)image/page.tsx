@@ -21,9 +21,11 @@ export default async function InterceptedImagePage({ params }: Props) {
       <dialog className="modal" open>
         <div className="fullscreen-image">
           <Image
-            fill
             src={`/images/news/${newsItem.image}`}
             alt={newsItem.title}
+            width={900}
+            height={600}
+            style={{ objectFit: "contain", borderRadius: "10px" }}
           />
         </div>
       </dialog>

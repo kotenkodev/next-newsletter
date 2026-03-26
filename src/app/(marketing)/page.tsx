@@ -5,7 +5,13 @@ import Link from "next/link";
 export default function HomePage() {
   return (
     <div id="home">
-      <Image fill src={logo.src} alt="A newspaper" />
+      <Image
+        src={logo}
+        alt="A newspaper"
+        width={200}
+        height={150}
+        style={{ objectFit: "cover", borderRadius: "50%" }}
+      />
       <h1>A News Site For The Next Generation</h1>
       <p>
         Next News is here to deliver you all the latest news - concise &

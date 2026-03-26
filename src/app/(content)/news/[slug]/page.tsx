@@ -19,11 +19,21 @@ export default async function NewsDetailPage({ params }: Props) {
     <article className="news-article">
       <header>
         <Link href={`/news/${newsItem.slug}/image`}>
-          <Image
-            fill
-            src={`/images/news/${newsItem.image}`}
-            alt={newsItem.title}
-          />
+          <div style={{ maxWidth: "450px", margin: "0 auto" }}>
+            <Image
+              src={`/images/news/${newsItem.image}`}
+              alt={newsItem.title}
+              width={500}
+              height={300}
+              style={{
+                width: "100%",
+                height: "auto",
+                objectFit: "cover",
+                borderRadius: "8px",
+              }}
+              sizes="(max-width: 350px) 100vw, 350px"
+            />
+          </div>
         </Link>
         <h1>{newsItem.title}</h1>
         <time dateTime={newsItem.date}>{newsItem.date}</time>

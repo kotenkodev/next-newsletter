@@ -16,7 +16,13 @@ export default async function ImagePage({ params }: Props) {
 
   return (
     <div className="full-screen-image">
-      <Image fill src={`/images/news/${newsItem.image}`} alt={newsItem.title} />
+      <Image
+        src={`/images/news/${newsItem.image}`}
+        alt={newsItem.title}
+        width={900}
+        height={600}
+        style={{ objectFit: "contain", borderRadius: "10px" }}
+      />
     </div>
   );
 }
